@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accountability AI — Login</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0D0D0D;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo h1 {
+            color: #E94560;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .logo p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .card {
+            background: #1A1A2E;
+            border-radius: 12px;
+            padding: 36px;
+            border: 1px solid #333;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 28px;
+            border-bottom: 1px solid #333;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            color: #888;
+            font-size: 14px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: #E94560;
+            border-bottom: 2px solid #E94560;
+        }
+
+        .form { display: none; }
+        .form.active { display: block; }
+
+        .form h2 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .form p {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 6px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: #0D0D0D;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: #E94560;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background: #E94560;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn:hover { background: #c73652; }
+
+        .message {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .message.success {
+            background: #D4EDDA;
+            color: #155724;
+            display: block;
+        }
+
+        .message.error {
+            background: #F8D7DA;
+            color: #721C24;
+            display: block;
+        }
+
+        .token-box {
+            margin-top: 16px;
+            padding: 14px;
+            background: #0D0D0D;
+            border: 1px solid #E94560;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .token-box p {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .token-box code {
+            color: #E94560;
+            font-size: 12px;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            margin-top: 10px;
+            padding: 8px 16px;
+            background: #0F3460;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            width: 100%;
+        }
+
+        .dashboard-btn {
+            margin-top: 10px;
+            padding: 10px;
+            background: #E94560;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .plans {
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid #333;
+        }
+
+        .plans h3 {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .plan-cards {
+            display: flex;
+            gap: 8px;
+        }
+
+        .plan-card {
+            flex: 1;
+            padding: 12px 8px;
+            background: #0D0D0D;
+            border: 1px solid #333;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: border 0.2s;
+        }
+
+        .plan-card:hover {
+            border-color: #E94560;
+        }
+
+        .plan-card .price {
+            color: #E94560;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .plan-card .name {
+            color: #aaa;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo">
+        <h1>Accountability AI</h1>
+        <p>The black box recorder for AI agents</p>
+    </div>
+
+    <div class="card">
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('login')">Login</div>
+            <div class="tab" onclick="switchTab('register')">Register</div>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div class="form active" id="login-form">
+            <h2>Welcome back</h2>
+            <p>Login to access your dashboard</p>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="login-email" placeholder="you@company.com">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="login-password" placeholder="Your password">
+            </div>
+
+            <button class="btn" onclick="login()">Login</button>
+
+            <div class="message" id="login-message"></div>
+
+            <div class="token-box" id="login-token-box">
+                <p>Your API Token — save this safely:</p>
+                <code id="login-token-display"></code>
+                <button class="copy-btn" onclick="copyToken('login')">Copy Token</button>
+                <button class="dashboard-btn" onclick="gotoDashboard()">
+                    Open Dashboard
+                </button>
+            </div>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div class="form" id="register-form">
+            <h2>Create account</h2>
+            <p>Start monitoring your AI agents today</p>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="reg-email" placeholder="you@company.com">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="reg-password" placeholder="Min 8 characters">
+            </div>
+
+            <button class="btn" onclick="register()">Create Account</button>
+
+            <div class="message" id="register-message"></div>
+
+            <div class="token-box" id="register-token-box">
+                <p>Your API Token — save this safely:</p>
+                <code id="register-token-display"></code>
+                <button class="copy-btn" onclick="copyToken('register')">
+                    Copy Token
+                </button>
+                <button class="dashboard-btn" onclick="gotoDashboard()">
+                    Open Dashboard
+                </button>
+            </div>
+
+            <div class="plans">
+                <h3>Choose a plan after registering</h3>
+                <div class="plan-cards">
+                    <div class="plan-card" onclick="getPaymentLink('starter')">
+                        <div class="price">$29</div>
+                        <div class="name">Starter</div>
+                    </div>
+                    <div class="plan-card" onclick="getPaymentLink('business')">
+                        <div class="price">$99</div>
+                        <div class="name">Business</div>
+                    </div>
+                    <div class="plan-card" onclick="getPaymentLink('enterprise')">
+                        <div class="price">$299</div>
+                        <div class="name">Enterprise</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const API_URL = "http://localhost:8000";
+let currentToken = "";
+
+function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.form').forEach(f => f.classList.remove('active'));
+
+    if (tab === 'login') {
+        document.querySelectorAll('.tab')[0].classList.add('active');
+        document.getElementById('login-form').classList.add('active');
+    } else {
+        document.querySelectorAll('.tab')[1].classList.add('active');
+        document.getElementById('register-form').classList.add('active');
+    }
+}
+
+async function register() {
+    const email = document.getElementById('reg-email').value;
+    const password = document.getElementById('reg-password').value;
+    const msg = document.getElementById('register-message');
+    const tokenBox = document.getElementById('register-token-box');
+
+    if (!email || !password) {
+        showMessage('register-message', 'Please fill in all fields', 'error');
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            currentToken = data.api_token;
+            document.getElementById('register-token-display').textContent = data.api_token;
+            tokenBox.style.display = 'block';
+            showMessage('register-message', 'Account created successfully!', 'success');
+            localStorage.setItem('api_token', data.api_token);
+        } else {
+            showMessage('register-message', data.detail || 'Registration failed', 'error');
+        }
+    } catch (error) {
+        showMessage('register-message', 'Cannot connect to API. Make sure api.py is running.', 'error');
+    }
+}
+
+async function login() {
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+    const tokenBox = document.getElementById('login-token-box');
+
+    if (!email || !password) {
+        showMessage('login-message', 'Please fill in all fields', 'error');
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            currentToken = data.api_token;
+            document.getElementById('login-token-display').textContent = data.api_token;
+            tokenBox.style.display = 'block';
+            showMessage('login-message', 'Login successful!', 'success');
+            localStorage.setItem('api_token', data.api_token);
+        } else {
+            showMessage('login-message', data.detail || 'Login failed', 'error');
+        }
+    } catch (error) {
+        showMessage('login-message', 'Cannot connect to API. Make sure api.py is running.', 'error');
+    }
+}
+
+async function getPaymentLink(plan) {
+    try {
+        const response = await fetch(`${API_URL}/subscribe/${plan}`);
+        const data = await response.json();
+        if (data.payment_link) {
+            window.open(data.payment_link, '_blank');
+        }
+    } catch (error) {
+        alert('Cannot connect to API');
+    }
+}
+
+function copyToken(prefix) {
+    const token = document.getElementById(`${prefix}-token-display`).textContent;
+    navigator.clipboard.writeText(token);
+    alert('Token copied to clipboard');
+}
+
+function gotoDashboard() {
+    localStorage.setItem('api_token', currentToken);
+    window.location.href = 'dashboard.html';
+}
+
+function showMessage(id, text, type) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.className = `message ${type}`;
+}
+
+// Auto fill token if already logged in
+window.onload = function() {
+    const saved = localStorage.getItem('api_token');
+    if (saved) {
+        currentToken = saved;
+    }
+}
+</script>
+
+</body>
+</html>
