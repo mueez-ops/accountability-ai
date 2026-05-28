@@ -1,10 +1,10 @@
-const API_KEY = "mykey123";
+const API_TOKEN = localStorage.getItem('api_token') || "";
 const API_URL = "http://localhost:8000";
 
 async function loadDecisions() {
     try {
         const response = await fetch(`${API_URL}/decisions`, {
-            headers: { "api-key": API_KEY }
+            headers: { "api-token": API_TOKEN }
         });
 
         const decisions = await response.json();
